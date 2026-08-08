@@ -1,0 +1,157 @@
+Course Title: Programming Fundamentals
+Course Code: CS1104
+Topic: File Handling in C++ (CRUD Operations)
+CLO Mapping: CLO3 (Cognitive / C3 / PLO3)
+Total Marks: 20
+Program(s): BS (All Programs, Faculty of CS & IT)
+Session: Fall 2026
+Student Name: Ali Hassan
+Roll No: SU92-BSSEM-F25-288
+Instructor: Sir Umer Khalil
+QUESTION 1: CREATE OPERATION [05 Marks]
+#include <iostream>
+#include <fstream>
+#include <string>
+using namespace std;
+int main()
+{
+ofstream file("students.txt");
+int rollNo, marks;
+string name;
+for (int i = 1; i <= 5; i++){
+cout << "Enter Record " << i << endl;
+cout << "Roll No: ";
+cin >> rollNo;
+cout << "Name: ";
+cin.ignore();
+getline(cin,name);
+cout << "Marks: ";
+cin >> marks;
+file << "Roll No : " << rollNo << endl;
+file << "Name : " << name << endl;
+file << "Marks : " << marks << endl;
+file << "-----------------------------" << endl;
+cout << endl;
+}
+file.close();
+cout << "Student records have been saved successfully in students.txt" << endl;
+return 0;
+}
+QUESTION 2: READ (DISPLAY) OPERATION [05 Marks]
+#include <iostream>
+#include <fstream>
+#include <string>
+using namespace std;
+int main(){
+ ifstream file("students.txt");
+ if (!file){
+ cout << "Error! File could not be opened." << endl;
+ return 1;
+ }
+ string line;
+ int count = 0;
+cout << "Student Records" << endl;
+ cout << "==================================" << endl;
+ while (getline(file, line)){
+ cout << line << endl;
+ if (line == "-----------------------------")
+ {
+ count++;
+ }
+ }
+ file.close();
+ cout << "\nTotal Records = " << count << endl;
+ return 0;
+}
+QUESTION 3: UPDATE OPERATION [05 Marks]
+#include <iostream>
+#include <fstream>
+#include <string>
+using namespace std;
+int main(){
+ ifstream file("students.txt");
+ ofstream temp("temp.txt");
+ if (!file){
+ cout << "Error! File could not be opened." << endl;
+ return 1;
+ }
+ int searchRoll, newMarks;
+ bool found = false;
+ cout << "Enter Roll No to update: ";
+ cin >> searchRoll;
+ cout << "Enter New Marks: ";
+ cin >> newMarks;
+ string line;
+ int rollNo;
+ while (getline(file, line)){
+ if (line.find("Roll No") != string::npos)
+ {
+ temp << line << endl;
+ rollNo = stoi(line.substr(line.find(":") + 1));
+ getline(file, line);
+ temp << line << endl;
+ getline(file, line);
+ if (rollNo == searchRoll){
+ temp << "Marks : " << newMarks << endl;
+ found = true;
+ }
+ else{
+ temp << line << endl;
+ }
+ getline(file, line);
+ temp << line << endl;
+ }
+ }
+ file.close();
+ temp.close();
+ remove("students.txt");
+ rename("temp.txt", "students.txt");
+ if (found)
+ cout << "Record updated successfully." << endl;
+ else
+cout << "Roll No not found." << endl;
+ return 0;
+}
+QUESTION 4: DELETE OPERATION [05 Marks]
+#include <iostream>
+#include <fstream>
+#include <string>
+#include <cstdio>
+using namespace std;
+int main(){
+ ifstream file("students.txt");
+ ofstream temp("temp.txt");
+ if (!file){
+ cout << "Error! File could not be opened." << endl;
+ return 1;
+ }
+ int searchRoll;
+ bool found = false;
+ cout << "Enter Roll No to delete: ";
+ cin >> searchRoll;
+ string rollLine, nameLine, marksLine, separatorLine;
+ int rollNo;
+ while (getline(file, rollLine)){
+ getline(file, nameLine);
+ getline(file, marksLine);
+ getline(file, separatorLine);
+ rollNo = stoi(rollLine.substr(rollLine.find(":") + 1));
+ if (rollNo == searchRoll){
+ found = true;
+ continue;
+ }
+temp << rollLine << endl;
+ temp << nameLine << endl;
+ temp << marksLine << endl;
+ temp << separatorLine << endl;
+ }
+ file.close();
+ temp.close();
+ remove("students.txt");
+ rename("temp.txt", "students.txt");
+ if (found)
+ cout << "Record deleted successfully." << endl;
+ else
+ cout << "Roll No not found." << endl;
+ return 0;
+}
